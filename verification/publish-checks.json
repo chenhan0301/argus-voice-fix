@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-18",
+  "scope": "Publishing copy after removing embedded fallback credentials",
+  "tests": 17,
+  "assertions": 201,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "compose_config": "passed",
+  "changes": [
+    "Fallback bundle, API and webhook secrets removed from publishing copy",
+    "Compose requires database passwords from environment",
+    "Explicit test-only credentials added to tests/TestCase.php"
+  ],
+  "notes": "Existing deployment and original full-suite results are separate records; no live website changes."
+}

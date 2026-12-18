@@ -1,0 +1,66 @@
+{
+  "model": "campplus-zh-en-16k:53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+  "samples": {
+    "fangjun-sr-2": {
+      "speech_sec": 4.686,
+      "total_sec": 5.166
+    },
+    "fangjun-test-sr-1": {
+      "speech_sec": 3.612,
+      "total_sec": 5.573
+    },
+    "leijun-sr-2": {
+      "speech_sec": 3.79,
+      "total_sec": 4.76
+    },
+    "leijun-test-sr-1": {
+      "speech_sec": 6.941,
+      "total_sec": 8.245
+    }
+  },
+  "pairs": [
+    {
+      "enroll": "fangjun-sr-2",
+      "verify": "fangjun-test-sr-1",
+      "score": 0.82858
+    },
+    {
+      "enroll": "leijun-sr-2",
+      "verify": "leijun-test-sr-1",
+      "score": 0.80002
+    },
+    {
+      "enroll": "fangjun-sr-2",
+      "verify": "leijun-test-sr-1",
+      "score": 0.24772
+    },
+    {
+      "enroll": "leijun-sr-2",
+      "verify": "fangjun-test-sr-1",
+      "score": 0.25123
+    }
+  ],
+  "rejects": {
+    "text": "invalid_audio_format (Docker/FFmpeg verified)",
+    "silence": "silence_only",
+    "tone150": "insufficient_speech",
+    "tone155": "insufficient_speech",
+    "short": "audio_too_short"
+  },
+  "note": "Public upstream examples, not a representative accuracy study.",
+  "validation": {
+    "voice_service_tests": {
+      "passed": 12
+    },
+    "real_http_integration": {
+      "passed": 1,
+      "assertions": 16
+    },
+    "phpunit": {
+      "passed": 26,
+      "failed": 1,
+      "assertions": 356,
+      "existing_failure": "Missing admin.logs.index view; source view is absent before changes."
+    }
+  }
+}

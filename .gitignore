@@ -1,0 +1,24 @@
+# Environment and runtime data
+.env
+.env.*
+!.env.example
+!.env.voice.example
+**/.env
+**/.env.*
+!**/.env.voice.example
+**/__pycache__/
+*.pyc
+**/vendor/
+**/node_modules/
+**/.venv*/
+**/runtime/
+**/storage/
+**/testdata/
+*.wav
+*.mp3
+*.webm
+*.ibd
+*.sql
+*.zip
+*.exe
+*.log

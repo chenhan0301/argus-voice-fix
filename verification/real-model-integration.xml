@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="Tests\Integration\RealVoiceServiceTest" file="/var/www/html/tests/Integration/RealVoiceServiceTest.php" tests="1" assertions="16" errors="0" failures="0" skipped="0" time="14.089789">
+    <testcase name="test_real_recordings_enroll_then_reject_impostor_and_unlock_only_for_matching_speaker" file="/var/www/html/tests/Integration/RealVoiceServiceTest.php" line="16" class="Tests\Integration\RealVoiceServiceTest" classname="Tests.Integration.RealVoiceServiceTest" assertions="16" time="14.089789"/>
+  </testsuite>
+</testsuites>

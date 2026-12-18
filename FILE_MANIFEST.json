@@ -1,0 +1,162 @@
+[
+  {
+    "path": ".gitattributes",
+    "sha256": "76ef8251ba3b03827619ee00e53e522a27059d35986b62a5b17fda01debfb1c1",
+    "bytes": 56
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "00face5f35aec4566becd8b757b7cc593c13054f0b8633c969826b0139f2d3c9",
+    "bytes": 265
+  },
+  {
+    "path": "argus-platform/.env.voice.example",
+    "sha256": "f0571ba8a05a0a26d196d6422deccebb4eeeb9767cc0d9e5526fd145539f779f",
+    "bytes": 402
+  },
+  {
+    "path": "argus-platform/backend/app/Http/Controllers/ApiDocsController.php",
+    "sha256": "58c2692c7a83286c8455484dda8fa62af981cc1c5d9625979dac58432b3b60d6",
+    "bytes": 1432
+  },
+  {
+    "path": "argus-platform/backend/app/Models/CandidateBiometricProfile.php",
+    "sha256": "e1a17c3840d6224fd9d5711d72f141ef117b14c7bf74ec3b29a1d5f68b39588d",
+    "bytes": 1562
+  },
+  {
+    "path": "argus-platform/backend/app/Services/BiometricService.php",
+    "sha256": "c0daeaee76f69ae81d4190ac5e81365b791b5372274a16cf2984c48790410557",
+    "bytes": 41601
+  },
+  {
+    "path": "argus-platform/backend/app/Services/VoiceEmbeddingService.php",
+    "sha256": "3f0840eadc4eaf5aaceac158bc7170b87e9fb20af35a8fefb5416b7941aff07b",
+    "bytes": 4573
+  },
+  {
+    "path": "argus-platform/backend/config/argus.php",
+    "sha256": "955cf884a718099e5cad48542c3786b7afb2d114b201b9ede962a1339bf8d58f",
+    "bytes": 959
+  },
+  {
+    "path": "argus-platform/backend/resources/views/docs/api-sandbox.blade.php",
+    "sha256": "a5c03f428c88aaf3ab93a1ae33fbd8e57d9b0110c0ff17c8f2a7c316a8c98514",
+    "bytes": 61420
+  },
+  {
+    "path": "argus-platform/backend/tests/Feature/ExternalBiometricAndAssessmentApiTest.php",
+    "sha256": "15e7795a8f74ae78ef11b0afd0dfb91060fb7bc905f340ea0e9cceb79ac32709",
+    "bytes": 15877
+  },
+  {
+    "path": "argus-platform/backend/tests/Integration/RealVoiceServiceTest.php",
+    "sha256": "a22e4bef4e3ce2e1875af3c167f2d2a721bcb08143b67dcf0a8cb1cc6d2b3b03",
+    "bytes": 3186
+  },
+  {
+    "path": "argus-platform/backend/tests/TestCase.php",
+    "sha256": "ad0643b5e9cb33d2450a5d08d6e19c1601f8ebafeda634180ced54e6e9eb7297",
+    "bytes": 1481
+  },
+  {
+    "path": "argus-platform/backend/tests/Unit/VoiceEmbeddingServiceTest.php",
+    "sha256": "2b74a3e32e1bb39baf97a1144e1180e262190b889c22f674c9b282bddbf66dd0",
+    "bytes": 4825
+  },
+  {
+    "path": "argus-platform/docker/compose.yml",
+    "sha256": "8b8b9a187006eb3200532a1e14622a9bab697031cbdb244ecec37264c3538b05",
+    "bytes": 5675
+  },
+  {
+    "path": "argus-platform/scripts/update-voice.ps1",
+    "sha256": "e32ee8e601925a9ede25fb0589b7723de81eb0a03a5108f72acd5b01a8734763",
+    "bytes": 1858
+  },
+  {
+    "path": "argus-platform/voice-service/Dockerfile",
+    "sha256": "bdee6787fe67c8db65d7be4e4a664233f22cef5636123739d448f9f00e38d4e9",
+    "bytes": 465
+  },
+  {
+    "path": "argus-platform/voice-service/engine.py",
+    "sha256": "ab3073d0fe31312248ca6f3857e17e036cb7aa83c99f844f65089510ba2c2c68",
+    "bytes": 5435
+  },
+  {
+    "path": "argus-platform/voice-service/LICENSE-sherpa-onnx.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "bytes": 11358
+  },
+  {
+    "path": "argus-platform/voice-service/models/campplus.onnx",
+    "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
+    "bytes": 28281165
+  },
+  {
+    "path": "argus-platform/voice-service/models/LICENSE-3D-Speaker.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "bytes": 11357
+  },
+  {
+    "path": "argus-platform/voice-service/models/LICENSE-Silero.txt",
+    "sha256": "2e63e9a38b6e8fc0c7bc37ce174caca1862870856c6daf5697cfb785e925520b",
+    "bytes": 1075
+  },
+  {
+    "path": "argus-platform/voice-service/models/silero_vad.onnx",
+    "sha256": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6",
+    "bytes": 643854
+  },
+  {
+    "path": "argus-platform/voice-service/requirements.txt",
+    "sha256": "80ee8126583244153321e3ca8adfb7b2355f6f4a69fb6104591b278f20e5f154",
+    "bytes": 32
+  },
+  {
+    "path": "argus-platform/voice-service/server.py",
+    "sha256": "30a5b091240c934f3aaad055cd871f4718d88fe0b20a6c2d2541a7245f4a9c1e",
+    "bytes": 2793
+  },
+  {
+    "path": "argus-platform/voice-service/test_engine.py",
+    "sha256": "9c6246aa5c4a34ac6de0c48b9e6e7d9b7b73b3c7d243dc31f269ed0a1b093748",
+    "bytes": 5158
+  },
+  {
+    "path": "README.md",
+    "sha256": "5bac279bb805f5bcc9a9ad52b2ca68546244345398b049d1926b583514fb5336",
+    "bytes": 4549
+  },
+  {
+    "path": "verification/model-evaluation.json",
+    "sha256": "3756172cf7bc9e4aa76db3791e7d1779357e48fb3940d84481e05212176cac9d",
+    "bytes": 1519
+  },
+  {
+    "path": "verification/platform-tests.xml",
+    "sha256": "f2b31b3b49f96b628f97542f663b35ab5cce1a2dd66db0312237271c2da4f139",
+    "bytes": 24273
+  },
+  {
+    "path": "verification/publish-checks.json",
+    "sha256": "b0ba0c25f8833d32e267ec507be9d5f61848712e1dc2b40dab7179285c080af8",
+    "bytes": 550
+  },
+  {
+    "path": "verification/publish-tests.xml",
+    "sha256": "7624fa000bfdd234da0c86327a8ef70001d71a27b08cc39066f0c93a8a2bcefb",
+    "bytes": 6387
+  },
+  {
+    "path": "verification/real-model-integration.xml",
+    "sha256": "5c35825a80ba90b1543f8cf2ca9282079048f1ab36b2dce63ed47bf00f2f1698",
+    "bytes": 598
+  },
+  {
+    "path": "verification/user-tests-20261217.json",
+    "sha256": "b042a1f5d712b362e2abfa8943c0ec6718dc74afe50a4684accb99b504663480",
+    "bytes": 2107
+  }
+]

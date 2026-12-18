@@ -1,0 +1,48 @@
+{
+  "report_date": "2026-12-17",
+  "source": "使用者在本次對話貼上的兩筆 3B API 回應；未重新呼叫 API。",
+  "request_timestamps_provided": false,
+  "raw_audio_or_hashes_provided": false,
+  "cases": [
+    {
+      "case_id": "A1",
+      "description": "本人驗證，依引導後使用者回報",
+      "independent_recording_verified": false,
+      "http_status": 200,
+      "body": {
+        "ok": true,
+        "verified": true,
+        "verification_uuid": "61f67251-3350-4c20-900e-1d09b8aafe5c",
+        "session_uuid": "798d8dad-f056-4dcd-9281-962dcf4bd735",
+        "status": "active",
+        "verification_mode": "internal",
+        "face_result": {"verified": true, "score": 1, "threshold": 0.68, "error_code": null, "message": "人臉驗證通過"},
+        "voice_result": {"verified": true, "score": 1, "threshold": 0.75, "error_code": null, "message": "聲紋驗證通過"},
+        "external_check": null,
+        "message": "身份驗證已通過，可進入測評。",
+        "exam_url": "https://noesis.holistic-x.com",
+        "launch_url": "https://noesis.holistic-x.com"
+      }
+    },
+    {
+      "case_id": "B1",
+      "description": "他人驗證；使用者已明確確認這次是另一位測試者重新錄製的聲音",
+      "new_other_speaker_recording_user_confirmed": true,
+      "http_status": 403,
+      "body": {
+        "ok": false,
+        "verified": false,
+        "verification_uuid": "cb7a804f-6177-430e-9979-7eb07d904631",
+        "session_uuid": "0ebc9cea-ea1b-47c6-a381-5380b135ed42",
+        "status": "pending_biometrics",
+        "verification_mode": "internal",
+        "face_result": {"verified": true, "score": 1, "threshold": 0.68, "error_code": null, "message": "人臉驗證通過"},
+        "voice_result": {"verified": false, "score": 0.4678, "threshold": 0.75, "error_code": "voice_mismatch", "message": "即時語音與建檔聲紋不相符"},
+        "external_check": null,
+        "message": "人臉驗證通過；即時語音與建檔聲紋不相符",
+        "exam_url": null,
+        "launch_url": null
+      }
+    }
+  ]
+}

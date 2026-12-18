@@ -1,0 +1,169 @@
+name: argus-platform
+
+services:
+  voice:
+    build:
+      context: ../voice-service
+    restart: unless-stopped
+    environment:
+      ARGUS_VOICE_SERVICE_TOKEN: ${ARGUS_VOICE_SERVICE_TOKEN:-}
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m
+    mem_limit: 768m
+    pids_limit: 64
+    networks:
+      - argus-net
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/php/Dockerfile
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      ARGUS_VOICE_SERVICE_URL: http://voice:8091
+      ARGUS_VOICE_SERVICE_TOKEN: ${ARGUS_VOICE_SERVICE_TOKEN:-}
+      ARGUS_VOICE_THRESHOLD: ${ARGUS_VOICE_THRESHOLD:-0.75}
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-argus_platform}
+      DB_USERNAME: ${DB_USERNAME:-argus}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in your local environment}
+      QUEUE_CONNECTION: database
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      ARGUS_BASE_BUILDS_DIR: /var/www/html/storage/app/base-builds
+      ARGUS_BUNDLES_DIR: /var/www/html/storage/app/bundles
+    volumes:
+      - ../backend:/var/www/html
+      - ../runtime/storage:/var/www/html/storage/app/public
+      - ../runtime/base-builds:/var/www/html/storage/app/base-builds
+      - ../runtime/bundles:/var/www/html/storage/app/bundles
+      - ../runtime/backups:/var/www/html/storage/app/backups
+      - ../runtime/logs/laravel:/var/www/html/storage/logs
+      - ../../argus-ai-app/build:/opt/argus-base-builds:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - argus-net
+
+  nginx:
+    build:
+      context: ..
+      dockerfile: docker/nginx/Dockerfile
+    restart: unless-stopped
+    ports:
+      - "0.0.0.0:${APP_PORT:-8080}:80"
+    volumes:
+      - ../backend:/var/www/html:ro
+      - ../runtime/storage:/var/www/html/storage/app/public:ro
+      - ../runtime/logs/nginx:/var/log/nginx
+    depends_on:
+      - app
+    networks:
+      - argus-net
+
+  mysql:
+    image: mysql:8.0
+    restart: unless-stopped
+    command: ["--default-authentication-plugin=mysql_native_password"]
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-argus_platform}
+      MYSQL_USER: ${DB_USERNAME:-argus}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in your local environment}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in your local environment}
+    ports:
+      - "127.0.0.1:${DB_PORT:-3307}:3306"
+    volumes:
+      - ../runtime/mysql:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/argus.cnf:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in your local environment}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks:
+      - argus-net
+
+  queue:
+    build:
+      context: ..
+      dockerfile: docker/php/Dockerfile
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: ["php", "artisan", "queue:work", "--tries=3", "--sleep=3"]
+    environment:
+      ARGUS_VOICE_SERVICE_URL: http://voice:8091
+      ARGUS_VOICE_SERVICE_TOKEN: ${ARGUS_VOICE_SERVICE_TOKEN:-}
+      ARGUS_VOICE_THRESHOLD: ${ARGUS_VOICE_THRESHOLD:-0.75}
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-argus_platform}
+      DB_USERNAME: ${DB_USERNAME:-argus}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in your local environment}
+      QUEUE_CONNECTION: database
+      CACHE_STORE: database
+      ARGUS_BASE_BUILDS_DIR: /var/www/html/storage/app/base-builds
+      ARGUS_BUNDLES_DIR: /var/www/html/storage/app/bundles
+    volumes:
+      - ../backend:/var/www/html
+      - ../runtime/storage:/var/www/html/storage/app/public
+      - ../runtime/base-builds:/var/www/html/storage/app/base-builds
+      - ../runtime/bundles:/var/www/html/storage/app/bundles
+      - ../runtime/backups:/var/www/html/storage/app/backups
+      - ../runtime/logs/laravel:/var/www/html/storage/logs
+      - ../../argus-ai-app/build:/opt/argus-base-builds:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - argus-net
+
+  scheduler:
+    build:
+      context: ..
+      dockerfile: docker/php/Dockerfile
+    restart: unless-stopped
+    working_dir: /var/www/html
+    command: ["php", "artisan", "schedule:work"]
+    environment:
+      ARGUS_VOICE_SERVICE_URL: http://voice:8091
+      ARGUS_VOICE_SERVICE_TOKEN: ${ARGUS_VOICE_SERVICE_TOKEN:-}
+      ARGUS_VOICE_THRESHOLD: ${ARGUS_VOICE_THRESHOLD:-0.75}
+      APP_ENV: ${APP_ENV:-local}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-argus_platform}
+      DB_USERNAME: ${DB_USERNAME:-argus}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in your local environment}
+      QUEUE_CONNECTION: database
+      CACHE_STORE: database
+    volumes:
+      - ../backend:/var/www/html
+      - ../runtime/storage:/var/www/html/storage/app/public
+      - ../runtime/base-builds:/var/www/html/storage/app/base-builds
+      - ../runtime/bundles:/var/www/html/storage/app/bundles
+      - ../runtime/backups:/var/www/html/storage/app/backups
+      - ../runtime/logs/laravel:/var/www/html/storage/logs
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - argus-net
+
+networks:
+  argus-net:
+    driver: bridge

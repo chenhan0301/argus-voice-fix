@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/var/www/html/phpunit.xml" tests="17" assertions="201" errors="0" failures="0" skipped="0" time="22.606485">
+    <testsuite name="Unit" tests="8" assertions="49" errors="0" failures="0" skipped="0" time="14.289472">
+      <testsuite name="Tests\Unit\ClientBundleServiceTest" file="/var/www/html/tests/Unit/ClientBundleServiceTest.php" tests="2" assertions="12" errors="0" failures="0" skipped="0" time="12.095916">
+        <testcase name="test_seal_and_extract_argus_b1_roundtrip_and_tamper_detection" file="/var/www/html/tests/Unit/ClientBundleServiceTest.php" line="30" class="Tests\Unit\ClientBundleServiceTest" classname="Tests.Unit.ClientBundleServiceTest" assertions="6" time="10.851601"/>
+        <testcase name="test_generate_bundle_creates_versioned_binary_with_clean_prefix" file="/var/www/html/tests/Unit/ClientBundleServiceTest.php" line="57" class="Tests\Unit\ClientBundleServiceTest" classname="Tests.Unit.ClientBundleServiceTest" assertions="6" time="1.244314"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\VoiceEmbeddingServiceTest" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" tests="6" assertions="37" errors="0" failures="0" skipped="0" time="2.193556">
+        <testcase name="test_plain_text_never_uses_a_byte_vector_fallback" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="28" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="4" time="0.945259"/>
+        <testcase name="test_valid_pinned_embedding_is_stored_with_its_model_identity" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="38" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="5" time="0.235090"/>
+        <testcase name="test_unavailable_service_and_redirects_never_pass" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="49" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="4" time="0.331150"/>
+        <testcase name="test_malformed_wrong_model_and_wrong_dimensions_never_pass" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="59" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="9" time="0.227154"/>
+        <testcase name="test_invalid_token_threshold_and_small_file_fail_before_network" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="76" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="10" time="0.230750"/>
+        <testcase name="test_legacy_and_nonfinite_profiles_require_reenrollment" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="89" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="5" time="0.224153"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="9" assertions="152" errors="0" failures="0" skipped="0" time="8.317013">
+      <testsuite name="Tests\Feature\ExternalBiometricAndAssessmentApiTest" file="/var/www/html/tests/Feature/ExternalBiometricAndAssessmentApiTest.php" tests="2" assertions="63" errors="0" failures="0" skipped="0" time="4.331947">
+        <testcase name="test_external_biometric_enrollment_success_failure_logging_and_assessment_gate_flow" file="/var/www/html/tests/Feature/ExternalBiometricAndAssessmentApiTest.php" line="60" class="Tests\Feature\ExternalBiometricAndAssessmentApiTest" classname="Tests.Feature.ExternalBiometricAndAssessmentApiTest" assertions="55" time="2.937296"/>
+        <testcase name="test_external_platform_upsert_and_interactive_api_docs_page" file="/var/www/html/tests/Feature/ExternalBiometricAndAssessmentApiTest.php" line="242" class="Tests\Feature\ExternalBiometricAndAssessmentApiTest" classname="Tests.Feature.ExternalBiometricAndAssessmentApiTest" assertions="8" time="1.394651"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\SecurityAndTwoFactorTest" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" tests="7" assertions="89" errors="0" failures="0" skipped="0" time="3.985065">
+        <testcase name="test_security_headers_and_api_docs_secret_protection" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="23" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="14" time="0.481563"/>
+        <testcase name="test_ssrf_is_blocked_on_external_webhook_urls" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="60" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="6" time="0.276655"/>
+        <testcase name="test_revoking_serial_invalidates_active_proctor_token_and_admin_lockout_is_prevented" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="93" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="9" time="0.382571"/>
+        <testcase name="test_release_upload_rejects_disallowed_extensions_and_settings_validate_types" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="134" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="6" time="0.473965"/>
+        <testcase name="test_login_rate_limiter_blocks_brute_force_attempts" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="165" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="11" time="1.666384"/>
+        <testcase name="test_totp_rfc6238_vector_and_local_qr_svg_generation" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="182" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="5" time="0.227614"/>
+        <testcase name="test_two_factor_is_disabled_by_default_and_full_enable_login_replay_recovery_disable_lifecycle" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="199" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="38" time="0.476315"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>

@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="/var/www/html/phpunit.xml" tests="27" assertions="356" errors="0" failures="1" skipped="0" time="24.435493">
+    <testsuite name="Unit" tests="8" assertions="49" errors="0" failures="0" skipped="0" time="12.569130">
+      <testsuite name="Tests\Unit\ClientBundleServiceTest" file="/var/www/html/tests/Unit/ClientBundleServiceTest.php" tests="2" assertions="12" errors="0" failures="0" skipped="0" time="10.770786">
+        <testcase name="test_seal_and_extract_argus_b1_roundtrip_and_tamper_detection" file="/var/www/html/tests/Unit/ClientBundleServiceTest.php" line="30" class="Tests\Unit\ClientBundleServiceTest" classname="Tests.Unit.ClientBundleServiceTest" assertions="6" time="9.735070"/>
+        <testcase name="test_generate_bundle_creates_versioned_binary_with_clean_prefix" file="/var/www/html/tests/Unit/ClientBundleServiceTest.php" line="57" class="Tests\Unit\ClientBundleServiceTest" classname="Tests.Unit.ClientBundleServiceTest" assertions="6" time="1.035716"/>
+      </testsuite>
+      <testsuite name="Tests\Unit\VoiceEmbeddingServiceTest" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" tests="6" assertions="37" errors="0" failures="0" skipped="0" time="1.798344">
+        <testcase name="test_plain_text_never_uses_a_byte_vector_fallback" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="28" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="4" time="0.756827"/>
+        <testcase name="test_valid_pinned_embedding_is_stored_with_its_model_identity" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="38" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="5" time="0.195967"/>
+        <testcase name="test_unavailable_service_and_redirects_never_pass" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="49" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="4" time="0.274300"/>
+        <testcase name="test_malformed_wrong_model_and_wrong_dimensions_never_pass" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="59" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="9" time="0.182026"/>
+        <testcase name="test_invalid_token_threshold_and_small_file_fail_before_network" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="76" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="10" time="0.199772"/>
+        <testcase name="test_legacy_and_nonfinite_profiles_require_reenrollment" file="/var/www/html/tests/Unit/VoiceEmbeddingServiceTest.php" line="89" class="Tests\Unit\VoiceEmbeddingServiceTest" classname="Tests.Unit.VoiceEmbeddingServiceTest" assertions="5" time="0.189452"/>
+      </testsuite>
+    </testsuite>
+    <testsuite name="Feature" tests="19" assertions="307" errors="0" failures="1" skipped="0" time="11.866363">
+      <testsuite name="Tests\Feature\AdminAndPlatformTest" file="/var/www/html/tests/Feature/AdminAndPlatformTest.php" tests="2" assertions="27" errors="0" failures="1" skipped="0" time="3.836779">
+        <testcase name="test_admin_can_create_platform_and_serve_public_bundle_download" file="/var/www/html/tests/Feature/AdminAndPlatformTest.php" line="29" class="Tests\Feature\AdminAndPlatformTest" classname="Tests.Feature.AdminAndPlatformTest" assertions="17" time="2.596615"/>
+        <testcase name="test_admin_can_manage_serials_users_settings_releases_and_logs" file="/var/www/html/tests/Feature/AdminAndPlatformTest.php" line="74" class="Tests\Feature\AdminAndPlatformTest" classname="Tests.Feature.AdminAndPlatformTest" assertions="10" time="1.240164">
+          <failure type="PHPUnit\Framework\ExpectationFailedException">Tests\Feature\AdminAndPlatformTest::test_admin_can_manage_serials_users_settings_releases_and_logs
+Expected response status code [200] but received 500.
+Failed asserting that 500 is identical to 200.
+
+The following exception occurred during the last request:
+
+InvalidArgumentException: View [admin.logs.index] not found. in /var/www/html/vendor/laravel/framework/src/Illuminate/View/FileViewFinder.php:138
+Stack trace:
+#0 /var/www/html/vendor/laravel/framework/src/Illuminate/View/FileViewFinder.php(78): Illuminate\View\FileViewFinder-&gt;findInPaths('admin.logs.inde...', Array)
+#1 /var/www/html/vendor/laravel/framework/src/Illuminate/View/Factory.php(150): Illuminate\View\FileViewFinder-&gt;find('admin.logs.inde...')
+#2 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/helpers.php(1100): Illuminate\View\Factory-&gt;make('admin.logs.inde...', Array, Array)
+#3 /var/www/html/app/Http/Controllers/Admin/LogController.php(28): view('admin.logs.inde...', Array)
+#4 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/ControllerDispatcher.php(46): App\Http\Controllers\Admin\LogController-&gt;index(Object(Illuminate\Http\Request))
+#5 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Route.php(265): Illuminate\Routing\ControllerDispatcher-&gt;dispatch(Object(Illuminate\Routing\Route), Object(App\Http\Controllers\Admin\LogController), 'index')
+#6 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Route.php(211): Illuminate\Routing\Route-&gt;runController()
+#7 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(822): Illuminate\Routing\Route-&gt;run()
+#8 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Routing\Router-&gt;{closure:Illuminate\Routing\Router::runRouteWithinStack():821}(Object(Illuminate\Http\Request))
+#9 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authorize.php(59): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#10 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Auth\Middleware\Authorize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure), 'admin')
+#11 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Middleware/SubstituteBindings.php(50): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#12 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Routing\Middleware\SubstituteBindings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#13 /var/www/html/vendor/laravel/framework/src/Illuminate/Auth/Middleware/Authenticate.php(63): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#14 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Auth\Middleware\Authenticate-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#15 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/VerifyCsrfToken.php(87): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#16 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\VerifyCsrfToken-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#17 /var/www/html/vendor/laravel/framework/src/Illuminate/View/Middleware/ShareErrorsFromSession.php(48): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#18 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\View\Middleware\ShareErrorsFromSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#19 /var/www/html/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(120): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#20 /var/www/html/vendor/laravel/framework/src/Illuminate/Session/Middleware/StartSession.php(63): Illuminate\Session\Middleware\StartSession-&gt;handleStatefulRequest(Object(Illuminate\Http\Request), Object(Illuminate\Session\Store), Object(Closure))
+#21 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Session\Middleware\StartSession-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#22 /var/www/html/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/AddQueuedCookiesToResponse.php(36): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#23 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#24 /var/www/html/vendor/laravel/framework/src/Illuminate/Cookie/Middleware/EncryptCookies.php(74): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#25 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Cookie\Middleware\EncryptCookies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#26 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#27 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(821): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#28 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(800): Illuminate\Routing\Router-&gt;runRouteWithinStack(Object(Illuminate\Routing\Route), Object(Illuminate\Http\Request))
+#29 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(764): Illuminate\Routing\Router-&gt;runRoute(Object(Illuminate\Http\Request), Object(Illuminate\Routing\Route))
+#30 /var/www/html/vendor/laravel/framework/src/Illuminate/Routing/Router.php(753): Illuminate\Routing\Router-&gt;dispatchToRoute(Object(Illuminate\Http\Request))
+#31 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(200): Illuminate\Routing\Router-&gt;dispatch(Object(Illuminate\Http\Request))
+#32 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(180): Illuminate\Foundation\Http\Kernel-&gt;{closure:Illuminate\Foundation\Http\Kernel::dispatchToRouter():197}(Object(Illuminate\Http\Request))
+#33 /var/www/html/app/Http/Middleware/SecurityHeadersMiddleware.php(14): Illuminate\Pipeline\Pipeline-&gt;{closure:Illuminate\Pipeline\Pipeline::prepareDestination():178}(Object(Illuminate\Http\Request))
+#34 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): App\Http\Middleware\SecurityHeadersMiddleware-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#35 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#36 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/ConvertEmptyStringsToNull.php(31): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#37 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#38 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TransformsRequest.php(21): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#39 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/TrimStrings.php(51): Illuminate\Foundation\Http\Middleware\TransformsRequest-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#40 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\TrimStrings-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#41 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePostSize.php(27): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#42 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePostSize-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#43 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/PreventRequestsDuringMaintenance.php(109): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#44 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\PreventRequestsDuringMaintenance-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#45 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/HandleCors.php(61): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#46 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\HandleCors-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#47 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/TrustProxies.php(58): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#48 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\TrustProxies-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#49 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Middleware/InvokeDeferredCallbacks.php(22): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#50 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Foundation\Http\Middleware\InvokeDeferredCallbacks-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#51 /var/www/html/vendor/laravel/framework/src/Illuminate/Http/Middleware/ValidatePathEncoding.php(26): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#52 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(219): Illuminate\Http\Middleware\ValidatePathEncoding-&gt;handle(Object(Illuminate\Http\Request), Object(Closure))
+#53 /var/www/html/vendor/laravel/framework/src/Illuminate/Pipeline/Pipeline.php(137): Illuminate\Pipeline\Pipeline-&gt;{closure:{closure:Illuminate\Pipeline\Pipeline::carry():194}:195}(Object(Illuminate\Http\Request))
+#54 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(175): Illuminate\Pipeline\Pipeline-&gt;then(Object(Closure))
+#55 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Http/Kernel.php(144): Illuminate\Foundation\Http\Kernel-&gt;sendRequestThroughRouter(Object(Illuminate\Http\Request))
+#56 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(607): Illuminate\Foundation\Http\Kernel-&gt;handle(Object(Illuminate\Http\Request))
+#57 /var/www/html/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/MakesHttpRequests.php(368): Illuminate\Foundation\Testing\TestCase-&gt;call('GET', '/admin/logs', Array, Array, Array, Array)
+#58 /var/www/html/tests/Feature/AdminAndPlatformTest.php(92): Illuminate\Foundation\Testing\TestCase-&gt;get('/admin/logs')
+#59 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(1667): Tests\Feature\AdminAndPlatformTest-&gt;test_admin_can_manage_serials_users_settings_releases_and_logs()
+#60 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(519): PHPUnit\Framework\TestCase-&gt;runTest()
+#61 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestRunner/TestRunner.php(86): PHPUnit\Framework\TestCase-&gt;runBare()
+#62 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestCase.php(365): PHPUnit\Framework\TestRunner-&gt;run(Object(Tests\Feature\AdminAndPlatformTest))
+#63 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\Framework\TestCase-&gt;run()
+#64 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#65 /var/www/html/vendor/phpunit/phpunit/src/Framework/TestSuite.php(369): PHPUnit\Framework\TestSuite-&gt;run()
+#66 /var/www/html/vendor/phpunit/phpunit/src/TextUI/TestRunner.php(64): PHPUnit\Framework\TestSuite-&gt;run()
+#67 /var/www/html/vendor/phpunit/phpunit/src/TextUI/Application.php(210): PHPUnit\TextUI\TestRunner-&gt;run(Object(PHPUnit\TextUI\Configuration\Configuration), Object(PHPUnit\Runner\ResultCache\DefaultResultCache), Object(PHPUnit\Framework\TestSuite))
+#68 /var/www/html/vendor/phpunit/phpunit/phpunit(104): PHPUnit\TextUI\Application-&gt;run(Array)
+#69 {main}
+
+----------------------------------------------------------------------------------
+
+View [admin.logs.index] not found.
+
+/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponseAssert.php:45
+/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/TestResponse.php:175
+/var/www/html/vendor/laravel/framework/src/Illuminate/Testing/Concerns/AssertsStatusCodes.php:16
+/var/www/html/tests/Feature/AdminAndPlatformTest.php:92</failure>
+        </testcase>
+      </testsuite>
+      <testsuite name="Tests\Feature\AuthAndPortalTest" file="/var/www/html/tests/Feature/AuthAndPortalTest.php" tests="4" assertions="24" errors="0" failures="0" skipped="0" time="1.497116">
+        <testcase name="test_registration_and_candidate_portal_routes_are_disabled" file="/var/www/html/tests/Feature/AuthAndPortalTest.php" line="14" class="Tests\Feature\AuthAndPortalTest" classname="Tests.Feature.AuthAndPortalTest" assertions="11" time="0.435140"/>
+        <testcase name="test_admin_can_login_and_candidate_role_is_rejected" file="/var/www/html/tests/Feature/AuthAndPortalTest.php" line="41" class="Tests\Feature\AuthAndPortalTest" classname="Tests.Feature.AuthAndPortalTest" assertions="9" time="0.548133"/>
+        <testcase name="test_candidate_cannot_access_admin_routes" file="/var/www/html/tests/Feature/AuthAndPortalTest.php" line="63" class="Tests\Feature\AuthAndPortalTest" classname="Tests.Feature.AuthAndPortalTest" assertions="1" time="0.294735"/>
+        <testcase name="test_inactive_user_cannot_login" file="/var/www/html/tests/Feature/AuthAndPortalTest.php" line="73" class="Tests\Feature\AuthAndPortalTest" classname="Tests.Feature.AuthAndPortalTest" assertions="3" time="0.219108"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\DashboardHousekeepingAndBackupTest" file="/var/www/html/tests/Feature/DashboardHousekeepingAndBackupTest.php" tests="2" assertions="79" errors="0" failures="0" skipped="0" time="1.544874">
+        <testcase name="test_dashboard_computes_per_product_counts_across_all_granularities_and_survives_housekeeping" file="/var/www/html/tests/Feature/DashboardHousekeepingAndBackupTest.php" line="61" class="Tests\Feature\DashboardHousekeepingAndBackupTest" classname="Tests.Feature.DashboardHousekeepingAndBackupTest" assertions="57" time="0.956257"/>
+        <testcase name="test_backup_create_download_tamper_rejection_and_restore_lifecycle" file="/var/www/html/tests/Feature/DashboardHousekeepingAndBackupTest.php" line="200" class="Tests\Feature\DashboardHousekeepingAndBackupTest" classname="Tests.Feature.DashboardHousekeepingAndBackupTest" assertions="22" time="0.588617"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\ExternalBiometricAndAssessmentApiTest" file="/var/www/html/tests/Feature/ExternalBiometricAndAssessmentApiTest.php" tests="2" assertions="63" errors="0" failures="0" skipped="0" time="1.041617">
+        <testcase name="test_external_biometric_enrollment_success_failure_logging_and_assessment_gate_flow" file="/var/www/html/tests/Feature/ExternalBiometricAndAssessmentApiTest.php" line="60" class="Tests\Feature\ExternalBiometricAndAssessmentApiTest" classname="Tests.Feature.ExternalBiometricAndAssessmentApiTest" assertions="55" time="0.592470"/>
+        <testcase name="test_external_platform_upsert_and_interactive_api_docs_page" file="/var/www/html/tests/Feature/ExternalBiometricAndAssessmentApiTest.php" line="242" class="Tests\Feature\ExternalBiometricAndAssessmentApiTest" classname="Tests.Feature.ExternalBiometricAndAssessmentApiTest" assertions="8" time="0.449147"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\ProctorApiTest" file="/var/www/html/tests/Feature/ProctorApiTest.php" tests="2" assertions="25" errors="0" failures="0" skipped="0" time="0.827377">
+        <testcase name="test_version_check_and_verify_serial_enforce_http_426_and_token_auth" file="/var/www/html/tests/Feature/ProctorApiTest.php" line="33" class="Tests\Feature\ProctorApiTest" classname="Tests.Feature.ProctorApiTest" assertions="13" time="0.381126"/>
+        <testcase name="test_events_payloads_idempotency_and_war_room_attachment_download" file="/var/www/html/tests/Feature/ProctorApiTest.php" line="84" class="Tests\Feature\ProctorApiTest" classname="Tests.Feature.ProctorApiTest" assertions="12" time="0.446251"/>
+      </testsuite>
+      <testsuite name="Tests\Feature\SecurityAndTwoFactorTest" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" tests="7" assertions="89" errors="0" failures="0" skipped="0" time="3.118600">
+        <testcase name="test_security_headers_and_api_docs_secret_protection" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="23" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="14" time="0.344393"/>
+        <testcase name="test_ssrf_is_blocked_on_external_webhook_urls" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="60" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="6" time="0.274309"/>
+        <testcase name="test_revoking_serial_invalidates_active_proctor_token_and_admin_lockout_is_prevented" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="93" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="9" time="0.267331"/>
+        <testcase name="test_release_upload_rejects_disallowed_extensions_and_settings_validate_types" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="134" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="6" time="0.263048"/>
+        <testcase name="test_login_rate_limiter_blocks_brute_force_attempts" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="165" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="11" time="1.344420"/>
+        <testcase name="test_totp_rfc6238_vector_and_local_qr_svg_generation" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="182" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="5" time="0.219639"/>
+        <testcase name="test_two_factor_is_disabled_by_default_and_full_enable_login_replay_recovery_disable_lifecycle" file="/var/www/html/tests/Feature/SecurityAndTwoFactorTest.php" line="199" class="Tests\Feature\SecurityAndTwoFactorTest" classname="Tests.Feature.SecurityAndTwoFactorTest" assertions="38" time="0.405461"/>
+      </testsuite>
+    </testsuite>
+  </testsuite>
+</testsuites>
